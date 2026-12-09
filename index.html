@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ZINE.css</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap" />
+  <link rel="stylesheet" href="zine.css" />
+</head>
+
+<body>
+  <h1>ZINE.css</h1>
+  <p>ZINE.cssは、@tailwindcss/typographyのproseクラスを参考に作ったクラスレスCSSフレームワークです。日本語の文章向けに、デジタル庁デザインシステムも参考にしています。</p>
+
+  <h2>使い方</h2>
+  <p>zine.cssは、読み込むだけでページ全体にスタイルが効きます。</p>
+  <pre><code>&lt;link rel="stylesheet" href="zine.css" /&gt;</code></pre>
+  <p>フォントはNoto Sans JPを使います。zine.cssにはフォントの読み込みは含まれていないので、各自で読み込んでください。読み込まない場合は、ブラウザ標準のゴシック体になります。Google Fontsから読み込む場合は、次のように書きます。</p>
+  <pre><code>&lt;link rel="preconnect" href="https://fonts.googleapis.com" /&gt;
+&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /&gt;
+&lt;link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&amp;display=swap" /&gt;</code></pre>
+  <p>zine.conditional.cssは、.zineを付けた要素の中だけにスタイルが効きます。Tailwindと一緒に使う場合はこちらを使います。中央寄せにしたい場合は、.zine-containerも付けます。</p>
+  <pre><code>&lt;link rel="stylesheet" href="zine.conditional.css" /&gt;
+&lt;article class="zine zine-container"&gt;...&lt;/article&gt;</code></pre>
+
+  <h2>Tailwindとの併用</h2>
+  <p>Tailwindと一緒に使うことを想定しています。zine.conditional.cssのスタイルは詳細度を0にしているので、Tailwindのユーティリティクラスで上書きできます。Tailwind v4では、componentsレイヤーに入れて読み込んでください。レイヤーに入れないと、Tailwindのユーティリティクラスより強くなってしまいます。</p>
+  <pre><code>@import "tailwindcss";
+@import "./zine.conditional.css" layer(components);</code></pre>
+
+  <h2>デモ</h2>
+  <p>すべての要素の見た目と、スタイルの説明は<a href="demo.html">デモ</a>にまとめています。</p>
+</body>
+
+</html>

@@ -1,0 +1,345 @@
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 1rem;
+  line-height: calc(28 / 16);
+  letter-spacing: 0.02em;
+  color: var(--zine-color-text);
+  background-color: var(--zine-color-bg);
+
+  :where(&) {
+    --zine-color-text: #222;
+    --zine-color-bg: #f7f8fa;
+  }
+
+  :where(& p) {
+    margin-top: calc(20em / 16);
+    margin-bottom: calc(20em / 16);
+  }
+
+  :where(& a) {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    font-weight: 500;
+  }
+
+  :where(& a:hover) {
+    text-decoration-thickness: 2px;
+  }
+
+  :where(& strong) {
+    font-weight: 600;
+  }
+
+  :where(& blockquote) {
+    margin-top: calc(32em / 20);
+    margin-bottom: calc(32em / 20);
+    margin-inline: 0;
+    padding-block: 1em;
+    padding-inline: calc(20em / 20);
+    border-inline-start: 0.25rem solid color-mix(in oklab, currentColor 20%, transparent);
+    background-color: color-mix(in oklab, currentColor 5%, transparent);
+  }
+
+  :where(& blockquote > :first-child) {
+    margin-top: 0;
+  }
+
+  :where(& blockquote > :last-child) {
+    margin-bottom: 0;
+  }
+
+  :where(& h1) {
+    font-weight: 800;
+    font-size: calc(28em / 16);
+    margin-top: calc(48em / 28);
+    margin-bottom: calc(20em / 28);
+    line-height: calc(40 / 28);
+    letter-spacing: 0.01em;
+  }
+
+  :where(& h2) {
+    font-weight: 700;
+    font-size: calc(24em / 16);
+    margin-top: calc(48em / 24);
+    margin-bottom: calc(20em / 24);
+    line-height: calc(32 / 24);
+    letter-spacing: 0.02em;
+  }
+
+  :where(& h3) {
+    font-weight: 600;
+    font-size: calc(20em / 16);
+    margin-top: calc(32em / 20);
+    margin-bottom: calc(12em / 20);
+    line-height: calc(32 / 20);
+    letter-spacing: 0.02em;
+  }
+
+  :where(& :is(h4, h5, h6)) {
+    font-weight: 600;
+    font-size: 1em;
+    margin-top: calc(24em / 16);
+    margin-bottom: calc(8em / 16);
+    line-height: calc(24 / 16);
+  }
+
+  :where(& img) {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin-top: calc(32em / 16);
+    margin-bottom: calc(32em / 16);
+  }
+
+  :where(& picture) {
+    display: block;
+    margin-top: calc(32em / 16);
+    margin-bottom: calc(32em / 16);
+  }
+
+  :where(& picture > img) {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  :where(& video) {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin-top: calc(32em / 16);
+    margin-bottom: calc(32em / 16);
+  }
+
+  :where(& kbd) {
+    /* monospace だけだと、ブラウザが等幅用の初期サイズ（13px）を基準に
+       文字サイズを計算し直して小さくなる。2回書くとこれを避けられる。 */
+    font-family: monospace, monospace;
+    letter-spacing: 0;
+    font-size: calc(14em / 16);
+    border-radius: calc(5rem / 16);
+    padding-block: calc(3em / 14);
+    padding-inline: calc(6em / 14);
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, currentColor 10%, transparent),
+      0 3px 0 color-mix(in oklab, currentColor 10%, transparent);
+  }
+
+  :where(& code) {
+    /* kbd と同様に、monospace だけだと小さくなるのを避けるため2回書く。 */
+    font-family: monospace, monospace;
+    letter-spacing: 0;
+    font-size: calc(14em / 16);
+    padding-block: calc(2em / 14);
+    padding-inline: calc(4em / 14);
+    border: 1px solid color-mix(in oklab, currentColor 15%, transparent);
+    border-radius: calc(4rem / 16);
+    background-color: color-mix(in oklab, currentColor 5%, transparent);
+  }
+
+  :where(& pre) {
+    /* kbd と同様に、monospace だけだと小さくなるのを避けるため2回書く。 */
+    font-family: monospace, monospace;
+    letter-spacing: 0;
+    font-size: calc(14em / 16);
+    line-height: calc(24 / 14);
+    margin-top: calc(24em / 14);
+    margin-bottom: calc(24em / 14);
+    border-radius: calc(6rem / 16);
+    padding-block: calc(12em / 14);
+    padding-inline: calc(16em / 14);
+    overflow-x: auto;
+    border: 1px solid color-mix(in oklab, currentColor 15%, transparent);
+    background-color: color-mix(in oklab, currentColor 5%, transparent);
+  }
+
+  :where(& pre code) {
+    font-size: inherit;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background-color: transparent;
+  }
+
+  :where(& :is(ul, ol)) {
+    margin-top: calc(20em / 16);
+    margin-bottom: calc(20em / 16);
+    padding-inline-start: calc(26em / 16);
+  }
+
+  :where(& ul) {
+    list-style-type: disc;
+  }
+
+  :where(& ol) {
+    list-style-type: decimal;
+  }
+
+  /* 上で decimal を指定すると type 属性が効かなくなるため、戻す。
+     s（大文字小文字を区別）に対応していないブラウザ向けに、区別しない版を先に書く。 */
+  :where(& ol[type="A"]) { list-style-type: upper-alpha; }
+  :where(& ol[type="a"]) { list-style-type: lower-alpha; }
+  :where(& ol[type="A" s]) { list-style-type: upper-alpha; }
+  :where(& ol[type="a" s]) { list-style-type: lower-alpha; }
+  :where(& ol[type="I"]) { list-style-type: upper-roman; }
+  :where(& ol[type="i"]) { list-style-type: lower-roman; }
+  :where(& ol[type="I" s]) { list-style-type: upper-roman; }
+  :where(& ol[type="i" s]) { list-style-type: lower-roman; }
+  :where(& ol[type="1"]) { list-style-type: decimal; }
+
+  :where(& li) {
+    margin-top: calc(8em / 16);
+    margin-bottom: calc(8em / 16);
+  }
+
+  :where(& :is(ul, ol) > li) {
+    padding-inline-start: calc(6em / 16);
+  }
+
+  :where(& > :is(ul, ol) > li p) {
+    margin-top: calc(12em / 16);
+    margin-bottom: calc(12em / 16);
+  }
+
+  :where(& > :is(ul, ol) > li > p:first-child) {
+    margin-top: calc(20em / 16);
+  }
+
+  :where(& > :is(ul, ol) > li > p:last-child) {
+    margin-bottom: calc(20em / 16);
+  }
+
+  :where(& :is(ul, ol) :is(ul, ol)) {
+    margin-top: calc(12em / 16);
+    margin-bottom: calc(12em / 16);
+  }
+
+  :where(& dl) {
+    margin-top: calc(20em / 16);
+    margin-bottom: calc(20em / 16);
+  }
+
+  :where(& dt) {
+    font-weight: 600;
+    margin-top: calc(20em / 16);
+  }
+
+  :where(& dd) {
+    margin-top: calc(8em / 16);
+    margin-inline-start: 0;
+    padding-inline-start: calc(26em / 16);
+  }
+
+  :where(& hr) {
+    margin-top: calc(40em / 16);
+    margin-bottom: calc(40em / 16);
+    border: 0;
+    border-top: 1px solid color-mix(in oklab, currentColor 20%, transparent);
+  }
+
+  :where(& table) {
+    width: 100%;
+    table-layout: auto;
+    margin-top: calc(32em / 16);
+    margin-bottom: calc(32em / 16);
+    font-size: calc(14em / 16);
+    line-height: calc(24 / 14);
+    border-collapse: collapse;
+  }
+
+  :where(& :is(th, td)) {
+    text-align: start;
+  }
+
+  :where(& thead) {
+    border-bottom: 1px solid color-mix(in oklab, currentColor 30%, transparent);
+  }
+
+  :where(& thead th) {
+    font-weight: 600;
+    vertical-align: bottom;
+    padding-inline: calc(8em / 14);
+    padding-bottom: calc(8em / 14);
+  }
+
+  :where(& thead th:first-child) {
+    padding-inline-start: 0;
+  }
+
+  :where(& thead th:last-child) {
+    padding-inline-end: 0;
+  }
+
+  :where(& tbody tr) {
+    border-bottom: 1px solid color-mix(in oklab, currentColor 15%, transparent);
+  }
+
+  :where(& tbody tr:last-child) {
+    border-bottom: 0;
+  }
+
+  :where(& tbody td) {
+    vertical-align: baseline;
+  }
+
+  :where(& :is(tbody, tfoot) td) {
+    padding: calc(8em / 14);
+  }
+
+  :where(& :is(tbody, tfoot) td:first-child) {
+    padding-inline-start: 0;
+  }
+
+  :where(& :is(tbody, tfoot) td:last-child) {
+    padding-inline-end: 0;
+  }
+
+  :where(& tfoot) {
+    border-top: 1px solid color-mix(in oklab, currentColor 30%, transparent);
+  }
+
+  :where(& tfoot td) {
+    vertical-align: top;
+  }
+
+  :where(& figure) {
+    margin-top: calc(32em / 16);
+    margin-bottom: calc(32em / 16);
+    margin-inline: 0;
+  }
+
+  :where(& figure > *) {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  :where(& figcaption) {
+    font-size: calc(14em / 16);
+    line-height: calc(20 / 14);
+    margin-top: calc(12em / 14);
+  }
+
+  :where(& :is(hr, h1, h2, h3, h4, h5, h6) + *) {
+    margin-top: 0;
+  }
+
+  /* 詳細度がすべて0なので、後に書いたルールが勝つ。
+     各要素のマージンを打ち消すため、このブロックは必ず最後に置く。 */
+  :where(& > :first-child) {
+    margin-top: 0;
+  }
+
+  /* :first-child と同じく、必ず最後に置く。 */
+  :where(& > :last-child) {
+    margin-bottom: 0;
+  }
+}
+
+:where(body) {
+  max-width: 40em;
+  margin-block: 0;
+  margin-inline: auto;
+  padding-block-start: 3rem;
+  padding-block-end: 6rem;
+  padding-inline: 1rem;
+}
