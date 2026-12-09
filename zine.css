@@ -31,6 +31,14 @@ body {
     font-weight: 600;
   }
 
+  :where(& small) {
+    font-size: calc(14em / 16);
+  }
+
+  :where(& rt) {
+    line-height: 1;
+  }
+
   :where(& blockquote) {
     margin-top: calc(32em / 20);
     margin-bottom: calc(32em / 20);
@@ -251,6 +259,11 @@ body {
     text-align: start;
   }
 
+  :where(& caption) {
+    font-weight: 600;
+    margin-bottom: calc(8em / 14);
+  }
+
   :where(& thead) {
     border-bottom: 1px solid color-mix(in oklab, currentColor 30%, transparent);
   }
@@ -317,6 +330,32 @@ body {
     font-size: calc(14em / 16);
     line-height: calc(20 / 14);
     margin-top: calc(12em / 14);
+  }
+
+  :where(& details) {
+    margin-top: calc(20em / 16);
+    margin-bottom: calc(20em / 16);
+    padding-block: calc(8em / 16);
+    padding-inline: calc(16em / 16);
+    border: 1px solid color-mix(in oklab, currentColor 15%, transparent);
+    border-radius: calc(6rem / 16);
+  }
+
+  :where(& summary) {
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  :where(& details[open] > summary) {
+    margin-bottom: calc(8em / 16);
+  }
+
+  :where(& details > summary + *) {
+    margin-top: 0;
+  }
+
+  :where(& details > :last-child) {
+    margin-bottom: 0;
   }
 
   :where(& :is(hr, h1, h2, h3, h4, h5, h6) + *) {
