@@ -228,6 +228,97 @@
     detailsとsummaryは、JavaScriptを使わずに開閉できます。開いているか閉じているかは、ブラウザがスクリーンリーダーに伝えてくれます。summaryの先頭の三角形の記号は、開閉できることを示す目印なので、消さずにそのまま残しています。
   </p>
 
+  <h2>フォーム</h2>
+
+  <h3>ラベルと入力欄</h3>
+  <label for="demo-name">お名前</label>
+  <input type="text" id="demo-name" autocomplete="name" />
+  <p>
+    labelは、for属性で入力欄のidと結び付けます。結び付けると、スクリーンリーダーが入力欄の名前としてラベルを読み上げ、ラベルをクリックしても入力欄にフォーカスが移ります。labelはブロック要素にして太さを600にし、下のマージンを8/16emにして、入力欄に近づけています。
+  </p>
+  <p>
+    inputは、幅を100%にして、上下に8/16em、左右に12/16emの内側の余白を入れています。フォントと色は本文と同じにしています【preflight】。文字サイズが16pxより小さいと、iPhoneでは入力するときに画面が拡大されてしまうため、本文と同じ大きさのままにしています。
+  </p>
+  <p>
+    枠線は、背景とのコントラスト比が3:1以上になるように、文字の色を60%の濃さにしています。入力欄の場所が分かるようにするためです。フォーカスしたときは、枠線に重ねて文字の色で2pxの枠を表示し、枠線が太く濃くなったように見せています。
+  </p>
+  <p>
+    placeholderは、入力すると消えてしまうので、ラベルの代わりには使いません。
+  </p>
+
+  <h3>入力欄の種類</h3>
+  <label for="demo-email">メールアドレス（email）</label>
+  <input type="email" id="demo-email" autocomplete="email" />
+  <label for="demo-password">パスワード（password）</label>
+  <input type="password" id="demo-password" autocomplete="current-password" />
+  <label for="demo-tel">電話番号（tel）</label>
+  <input type="tel" id="demo-tel" autocomplete="tel" />
+  <label for="demo-url">ウェブサイト（url）</label>
+  <input type="url" id="demo-url" autocomplete="url" />
+  <label for="demo-number">数量（number）</label>
+  <input type="number" id="demo-number" min="1" max="10" />
+  <label for="demo-search">サイト内検索（search）</label>
+  <input type="search" id="demo-search" />
+  <label for="demo-date">日付（date）</label>
+  <input type="date" id="demo-date" />
+  <p>
+    inputは、type属性で入力する内容の種類を指定します。スマホでは種類に合ったキーボードが表示され、emailやurlは送信するときに形式も確かめられます。autocomplete属性を付けると、ブラウザが保存している情報を自動で入力できます。スタイルはどの種類も同じです。
+  </p>
+
+  <h3>複数行の入力欄</h3>
+  <label for="demo-message">お問い合わせ内容</label>
+  <textarea id="demo-message" rows="4"></textarea>
+  <p>
+    textareaは、inputと同じスタイルです。複数行の文章を書くので、行の高さは本文と同じ28/16倍にしています。右下をドラッグすると、高さだけ変えられるようにしています。大きさを変えられないようにすると、長い文章を書く人や、文字を大きくして使っている人が読み返しにくくなるためです。
+  </p>
+
+  <h3>選択肢</h3>
+  <label for="demo-pref">都道府県</label>
+  <select id="demo-pref" autocomplete="address-level1">
+    <option value="">選択してください</option>
+    <option>北海道</option>
+    <option>東京都</option>
+    <option>大阪府</option>
+    <option>沖縄県</option>
+  </select>
+  <p>
+    selectも、inputと同じスタイルです。ブラウザ標準の矢印は位置を調整できないため、矢印を消して、文字の色の三角形を描いています。Windowsのハイコントラストモードでは、描いた矢印が消えてしまうので、ブラウザ標準の矢印に戻しています。
+  </p>
+
+  <h3>チェックボックスとラジオボタン</h3>
+  <fieldset>
+    <legend>ご希望の連絡方法</legend>
+    <label><input type="radio" name="demo-contact" value="email" checked /> メール</label>
+    <label><input type="radio" name="demo-contact" value="tel" /> 電話</label>
+    <label><input type="radio" name="demo-contact" value="post" /> 郵便</label>
+  </fieldset>
+  <fieldset>
+    <legend>興味のあること（複数選択できます）</legend>
+    <label><input type="checkbox" name="demo-interest" value="html" /> HTML</label>
+    <label><input type="checkbox" name="demo-interest" value="css" /> CSS</label>
+    <label><input type="checkbox" name="demo-interest" value="a11y" /> アクセシビリティ</label>
+  </fieldset>
+  <p>
+    fieldsetは、関連する入力欄をまとめる要素で、legendがそのまとまりの名前になります。スクリーンリーダーは、最初の選択肢に移ったときにlegendも読み上げるので、何についての選択肢かが伝わります。ブラウザ標準の枠線と余白は消して、上下のマージンを20/16emにしています【preflight】。legendは、labelと同じく太さを600、下のマージンを8/16emにしています。
+  </p>
+  <p>
+    チェックボックスとラジオボタンは、labelで囲んで、選択肢の文字をクリックしても選べるようにしています。押せる範囲が広がるので、操作しやすくなります。囲んでいるlabelは、幅を中身に合わせて、文字の右の空白を押しても反応しないようにしています。また、太さを普通に戻し、上下のマージンを8/16emにして、選択肢同士を近づけています。
+  </p>
+  <p>
+    チェックボックスとラジオボタン自体は、ブラウザ標準の見た目のままにして、大きさを20/16emにしています。色は、accent-colorで文字の色にしています。フォーカスしたときの表示も、ブラウザ標準のままです。
+  </p>
+
+  <h3>ボタン</h3>
+  <p>
+    <button type="submit">送信する</button>
+  </p>
+  <p>
+    buttonは、文字の色で塗りつぶし、背景の色で文字を書いています。入力欄と高さがそろうように、上下の内側の余白を8/16em、行の高さを24/16倍にしています。フォーカスしたときは、ボタンの内側に背景の色で2pxの枠を表示しています。塗りつぶしたボタンでは、枠線に重ねると見えないためです。
+  </p>
+  <p>
+    入力内容をすべて消すtype="reset"のボタンは、間違えて押すと入力し直しになるため、スタイルを用意していません。押せないボタン（disabled）も使いません【デジ庁】。disabledを付けたボタンは、Tabキーでフォーカスできなくなるため、キーボードとスクリーンリーダーを一緒に使っている人が、ボタンの位置を把握できないことがあります。また、見えているのになぜ押せないのかが分かりません。
+  </p>
+
   <hr />
 
   <h2>レイアウト</h2>

@@ -360,6 +360,115 @@
     margin-bottom: 0;
   }
 
+  :where(& label) {
+    display: block;
+    font-weight: 600;
+    margin-top: calc(20em / 16);
+    margin-bottom: calc(8em / 16);
+  }
+
+  :where(& :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="submit"], [type="reset"], [type="button"], [type="image"], [type="hidden"]), textarea, select)) {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    margin-top: 0;
+    margin-bottom: calc(20em / 16);
+    padding-block: calc(8em / 16);
+    padding-inline: calc(12em / 16);
+    font: inherit;
+    line-height: calc(24 / 16);
+    letter-spacing: inherit;
+    color: inherit;
+    background-color: transparent;
+    border: 1px solid color-mix(in oklab, currentColor 60%, transparent);
+    border-radius: calc(6rem / 16);
+  }
+
+  :where(& textarea) {
+    line-height: calc(28 / 16);
+    resize: vertical;
+  }
+
+  :where(& select:not([multiple], [size])) {
+    appearance: none;
+    padding-inline-end: calc(36em / 16);
+    background-image:
+      linear-gradient(45deg, transparent 50%, currentColor 50%),
+      linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position:
+      right calc(22em / 16) center,
+      right calc(16em / 16) center;
+    background-size: calc(6em / 16) calc(6em / 16);
+    background-repeat: no-repeat;
+
+    /* ハイコントラストモードでは背景が消えて矢印が見えなくなるため、標準の矢印に戻す。 */
+    @media (forced-colors: active) {
+      appearance: auto;
+    }
+  }
+
+  :where(& fieldset) {
+    min-inline-size: 0;
+    margin-top: calc(20em / 16);
+    margin-bottom: calc(20em / 16);
+    margin-inline: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  :where(& fieldset > :last-child) {
+    margin-bottom: 0;
+  }
+
+  :where(& legend) {
+    padding: 0;
+    font-weight: 600;
+    margin-bottom: calc(8em / 16);
+  }
+
+  :where(& label:has(> input:is([type="checkbox"], [type="radio"]))) {
+    display: flex;
+    width: fit-content;
+    align-items: center;
+    gap: calc(8em / 16);
+    font-weight: 400;
+    margin-top: calc(8em / 16);
+    margin-bottom: calc(8em / 16);
+    cursor: pointer;
+  }
+
+  :where(& input:is([type="checkbox"], [type="radio"])) {
+    flex-shrink: 0;
+    width: calc(20em / 16);
+    height: calc(20em / 16);
+    margin: 0;
+    accent-color: currentColor;
+  }
+
+  :where(& :is(input:not([type="checkbox"], [type="radio"]), textarea, select):focus-visible) {
+    outline: 2px solid currentColor;
+    outline-offset: -2px;
+  }
+
+  :where(& :is(button, input:is([type="submit"], [type="reset"], [type="button"]))) {
+    padding-block: calc(8em / 16);
+    padding-inline: calc(20em / 16);
+    font: inherit;
+    font-weight: 600;
+    line-height: calc(24 / 16);
+    letter-spacing: inherit;
+    color: var(--zine-color-bg);
+    background-color: var(--zine-color-text);
+    border: 1px solid var(--zine-color-text);
+    border-radius: calc(6rem / 16);
+    cursor: pointer;
+  }
+
+  :where(& :is(button, input:is([type="submit"], [type="reset"], [type="button"])):focus-visible) {
+    outline: 2px solid currentColor;
+    outline-offset: -4px;
+  }
+
   :where(& :is(hr, h1, h2, h3, h4, h5, h6) + *) {
     margin-top: 0;
   }
