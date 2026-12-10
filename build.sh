@@ -1,5 +1,5 @@
 #!/bin/sh
-# zine.css（クラスレス版）から、.zine を付けた中だけに効く zine.conditional.css を作る。
+# zine.css（クラスレス版）から、部分適用版の zine.conditional.css を作る。
 # いちばん外側の body を .zine に、:where(body) を :where(.zine-container) に置き換えるだけ。
 set -eu
 

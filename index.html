@@ -13,7 +13,7 @@
 
 <body>
   <h1>ZINE.css</h1>
-  <p>ZINE.cssは、@tailwindcss/typographyのproseクラスを参考に作ったクラスレスCSSフレームワークです。日本語の文章向けに、デジタル庁デザインシステムも参考にしています。</p>
+  <p>ZINE.cssは、日本語の文章向けのクラスレスCSSフレームワークです（<a href="https://github.com/rs0987/zine-css">GitHub</a>）。</p>
 
   <h2>使い方</h2>
   <p>zine.cssは、読み込むだけでページ全体にスタイルが効きます。</p>
@@ -22,7 +22,7 @@
   <pre><code>&lt;link rel="preconnect" href="https://fonts.googleapis.com" /&gt;
 &lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /&gt;
 &lt;link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&amp;display=swap" /&gt;</code></pre>
-  <p>zine.conditional.cssは、.zineを付けた要素の中だけにスタイルが効きます。Tailwindと一緒に使う場合はこちらを使います。中央寄せにしたい場合は、.zine-containerも付けます。</p>
+  <p>zine.conditional.cssは部分適用版で、.zineを付けた要素の中だけにスタイルが効きます。Tailwindと一緒に使う場合はこちらを使います。中央寄せにしたい場合は、.zine-containerも付けます。</p>
   <pre><code>&lt;link rel="stylesheet" href="zine.conditional.css" /&gt;
 &lt;article class="zine zine-container"&gt;...&lt;/article&gt;</code></pre>
 
@@ -33,6 +33,13 @@
 
   <h2>デモ</h2>
   <p>すべての要素の見た目と、スタイルの説明は<a href="demo.html">デモ</a>にまとめています。</p>
+
+  <h2>参考</h2>
+  <ul>
+    <li><a href="https://github.com/tailwindlabs/tailwindcss-typography">@tailwindcss/typography</a>：proseクラスを主に参考にして作りました。</li>
+    <li><a href="https://design.digital.go.jp/dads/">デジタル庁デザインシステム</a>：日本語の文章向けの調整を参考にしました。</li>
+    <li><a href="https://picocss.com">Pico CSS</a>：クラスレス版と部分適用版の2つを用意する構成を参考にしました。</li>
+  </ul>
 </body>
 
 </html>
