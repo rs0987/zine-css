@@ -41,6 +41,14 @@ body {
     --zine-color-accent: #f27ea0;
   }
 
+  :where(&[data-theme="cobalt"], [data-theme="cobalt"] &) {
+    color-scheme: light;
+    --zine-color-text: #0047ab;
+    --zine-color-bg: #f3d9d6;
+    --zine-color-mark-text: var(--zine-color-text);
+    --zine-color-mark-bg: #cfc2cb;
+  }
+
   :where(& p) {
     margin-top: calc(20em / 16);
     margin-bottom: calc(20em / 16);

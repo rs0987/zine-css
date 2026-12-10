@@ -1,5 +1,5 @@
 const theme = new URLSearchParams(location.search).get("theme");
-if (["light", "dark", "craft", "cherry"].includes(theme)) {
+if (["light", "dark", "craft", "cherry", "cobalt"].includes(theme)) {
   document.documentElement.dataset.theme = theme;
 }
 

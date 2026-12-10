@@ -31,6 +31,24 @@
     --zine-color-bg: #d8b78e;
     --zine-color-mark-text: var(--zine-color-text);
     --zine-color-mark-bg: #d8b72b;
+    --zine-color-accent: white;
+  }
+
+  :where(&[data-theme="cherry"], [data-theme="cherry"] &) {
+    color-scheme: light;
+    --zine-color-text: #a3122a;
+    --zine-color-bg: #f7eed6;
+    --zine-color-mark-text: var(--zine-color-text);
+    --zine-color-mark-bg: #f9c6d3;
+    --zine-color-accent: #f27ea0;
+  }
+
+  :where(&[data-theme="cobalt"], [data-theme="cobalt"] &) {
+    color-scheme: light;
+    --zine-color-text: #0047ab;
+    --zine-color-bg: #f3d9d6;
+    --zine-color-mark-text: var(--zine-color-text);
+    --zine-color-mark-bg: #cfc2cb;
   }
 
   :where(& p) {
@@ -212,15 +230,41 @@
 
   /* 上で decimal を指定すると type 属性が効かなくなるため、戻す。
      s（大文字小文字を区別）に対応していないブラウザ向けに、区別しない版を先に書く。 */
-  :where(& ol[type="A"]) { list-style-type: upper-alpha; }
-  :where(& ol[type="a"]) { list-style-type: lower-alpha; }
-  :where(& ol[type="A" s]) { list-style-type: upper-alpha; }
-  :where(& ol[type="a" s]) { list-style-type: lower-alpha; }
-  :where(& ol[type="I"]) { list-style-type: upper-roman; }
-  :where(& ol[type="i"]) { list-style-type: lower-roman; }
-  :where(& ol[type="I" s]) { list-style-type: upper-roman; }
-  :where(& ol[type="i" s]) { list-style-type: lower-roman; }
-  :where(& ol[type="1"]) { list-style-type: decimal; }
+  :where(& ol[type="A"]) {
+    list-style-type: upper-alpha;
+  }
+
+  :where(& ol[type="a"]) {
+    list-style-type: lower-alpha;
+  }
+
+  :where(& ol[type="A" s]) {
+    list-style-type: upper-alpha;
+  }
+
+  :where(& ol[type="a" s]) {
+    list-style-type: lower-alpha;
+  }
+
+  :where(& ol[type="I"]) {
+    list-style-type: upper-roman;
+  }
+
+  :where(& ol[type="i"]) {
+    list-style-type: lower-roman;
+  }
+
+  :where(& ol[type="I" s]) {
+    list-style-type: upper-roman;
+  }
+
+  :where(& ol[type="i" s]) {
+    list-style-type: lower-roman;
+  }
+
+  :where(& ol[type="1"]) {
+    list-style-type: decimal;
+  }
 
   :where(& li) {
     margin-top: calc(8em / 16);
@@ -467,6 +511,7 @@
     width: calc(20em / 16);
     height: calc(20em / 16);
     margin: 0;
+    color: inherit;
     accent-color: currentColor;
   }
 
@@ -494,8 +539,50 @@
     outline-offset: -4px;
   }
 
-  :where([data-theme="craft"] & hr, &[data-theme="craft"] hr) {
-    border-top-color: white;
+  :where([data-theme="craft"] & :is(button, input:is([type="submit"], [type="reset"], [type="button"])), &[data-theme="craft"] :is(button, input:is([type="submit"], [type="reset"], [type="button"]))) {
+    color: white;
+  }
+
+  :where(:is([data-theme="craft"], [data-theme="cherry"]) & hr, &:is([data-theme="craft"], [data-theme="cherry"]) hr) {
+    border-top-width: 2px;
+    border-top-color: var(--zine-color-accent);
+    border-radius: 9999px;
+  }
+
+  /* ::before は :where() の中に書けないため、外に出している。 */
+  :where([data-theme="craft"] & :is(h1, h2, h3, h4, h5, h6), &[data-theme="craft"] :is(h1, h2, h3, h4, h5, h6))::before {
+    content: "";
+    display: inline-block;
+    width: 0.7em;
+    height: 0.7em;
+    margin-inline-end: 0.4em;
+    border-radius: 50%;
+    background-color: var(--zine-color-accent);
+  }
+
+  :where([data-theme="craft"] & input[type="checkbox"]:not(:checked, :indeterminate), &[data-theme="craft"] input[type="checkbox"]:not(:checked, :indeterminate)) {
+    appearance: none;
+    box-sizing: border-box;
+    border: 2px solid currentColor;
+    border-radius: calc(3em / 16);
+    background-color: transparent;
+  }
+
+  :where([data-theme="craft"] & input[type="radio"], &[data-theme="craft"] input[type="radio"]) {
+    appearance: none;
+    box-sizing: border-box;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    background-color: transparent;
+
+    /* ハイコントラストモードでは背景が消えて選んだ印が見えなくなるため、標準の部品に戻す。 */
+    @media (forced-colors: active) {
+      appearance: auto;
+    }
+  }
+
+  :where([data-theme="craft"] & input[type="radio"]:checked, &[data-theme="craft"] input[type="radio"]:checked) {
+    background-image: radial-gradient(currentColor 0 calc(4em / 16), transparent calc(4em / 16));
   }
 
   :where(& :is(hr, h1, h2, h3, h4, h5, h6) + *) {
