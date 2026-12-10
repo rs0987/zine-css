@@ -29,6 +29,16 @@ body {
     --zine-color-bg: #d8b78e;
     --zine-color-mark-text: var(--zine-color-text);
     --zine-color-mark-bg: #d8b72b;
+    --zine-color-accent: white;
+  }
+
+  :where(&[data-theme="cherry"], [data-theme="cherry"] &) {
+    color-scheme: light;
+    --zine-color-text: #a3122a;
+    --zine-color-bg: #f7eed6;
+    --zine-color-mark-text: var(--zine-color-text);
+    --zine-color-mark-bg: #f9c6d3;
+    --zine-color-accent: #f27ea0;
   }
 
   :where(& p) {
@@ -523,9 +533,9 @@ body {
     color: white;
   }
 
-  :where([data-theme="craft"] & hr, &[data-theme="craft"] hr) {
+  :where(:is([data-theme="craft"], [data-theme="cherry"]) & hr, &:is([data-theme="craft"], [data-theme="cherry"]) hr) {
     border-top-width: 2px;
-    border-top-color: white;
+    border-top-color: var(--zine-color-accent);
     border-radius: 9999px;
   }
 
@@ -537,7 +547,7 @@ body {
     height: 0.7em;
     margin-inline-end: 0.4em;
     border-radius: 50%;
-    background-color: white;
+    background-color: var(--zine-color-accent);
   }
 
   :where([data-theme="craft"] & input[type="checkbox"]:not(:checked, :indeterminate), &[data-theme="craft"] input[type="checkbox"]:not(:checked, :indeterminate)) {
