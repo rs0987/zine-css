@@ -2,14 +2,17 @@ body {
   font-family: 'Noto Sans JP', sans-serif;
   font-size: 1rem;
   line-height: calc(28 / 16);
-  letter-spacing: 0.02em;
+  letter-spacing: var(--zine-letter-spacing);
   color: var(--zine-color-text);
   background-color: var(--zine-color-bg);
 
   :where(&) {
     color-scheme: light dark;
+    --zine-letter-spacing: 0.02em;
     --zine-color-text: light-dark(#222, #e3e4e8);
     --zine-color-bg: light-dark(#f7f8fa, #17181c);
+    --zine-color-mark-text: light-dark(black, #f5f0d8);
+    --zine-color-mark-bg: light-dark(yellow, #5c4a12);
   }
 
   :where(&[data-theme="light"], [data-theme="light"] &) {
@@ -18,6 +21,14 @@ body {
 
   :where(&[data-theme="dark"], [data-theme="dark"] &) {
     color-scheme: dark;
+  }
+
+  :where(&[data-theme="craft"], [data-theme="craft"] &) {
+    color-scheme: light;
+    --zine-color-text: #1a2748;
+    --zine-color-bg: #d8b78e;
+    --zine-color-mark-text: var(--zine-color-text);
+    --zine-color-mark-bg: #d8b72b;
   }
 
   :where(& p) {
@@ -41,8 +52,8 @@ body {
   }
 
   :where(& mark) {
-    color: light-dark(black, #f5f0d8);
-    background-color: light-dark(yellow, #5c4a12);
+    color: var(--zine-color-mark-text);
+    background-color: var(--zine-color-mark-bg);
   }
 
   :where(& small) {
@@ -77,7 +88,7 @@ body {
     margin-top: calc(48em / 28);
     margin-bottom: calc(20em / 28);
     line-height: calc(40 / 28);
-    letter-spacing: 0.01em;
+    letter-spacing: calc(var(--zine-letter-spacing) - 0.01em);
   }
 
   :where(& h2) {
@@ -86,7 +97,7 @@ body {
     margin-top: calc(48em / 24);
     margin-bottom: calc(20em / 24);
     line-height: calc(32 / 24);
-    letter-spacing: 0.02em;
+    letter-spacing: var(--zine-letter-spacing);
   }
 
   :where(& h3) {
@@ -95,7 +106,7 @@ body {
     margin-top: calc(32em / 20);
     margin-bottom: calc(12em / 20);
     line-height: calc(32 / 20);
-    letter-spacing: 0.02em;
+    letter-spacing: var(--zine-letter-spacing);
   }
 
   :where(& :is(h4, h5, h6)) {
@@ -199,15 +210,41 @@ body {
 
   /* 上で decimal を指定すると type 属性が効かなくなるため、戻す。
      s（大文字小文字を区別）に対応していないブラウザ向けに、区別しない版を先に書く。 */
-  :where(& ol[type="A"]) { list-style-type: upper-alpha; }
-  :where(& ol[type="a"]) { list-style-type: lower-alpha; }
-  :where(& ol[type="A" s]) { list-style-type: upper-alpha; }
-  :where(& ol[type="a" s]) { list-style-type: lower-alpha; }
-  :where(& ol[type="I"]) { list-style-type: upper-roman; }
-  :where(& ol[type="i"]) { list-style-type: lower-roman; }
-  :where(& ol[type="I" s]) { list-style-type: upper-roman; }
-  :where(& ol[type="i" s]) { list-style-type: lower-roman; }
-  :where(& ol[type="1"]) { list-style-type: decimal; }
+  :where(& ol[type="A"]) {
+    list-style-type: upper-alpha;
+  }
+
+  :where(& ol[type="a"]) {
+    list-style-type: lower-alpha;
+  }
+
+  :where(& ol[type="A" s]) {
+    list-style-type: upper-alpha;
+  }
+
+  :where(& ol[type="a" s]) {
+    list-style-type: lower-alpha;
+  }
+
+  :where(& ol[type="I"]) {
+    list-style-type: upper-roman;
+  }
+
+  :where(& ol[type="i"]) {
+    list-style-type: lower-roman;
+  }
+
+  :where(& ol[type="I" s]) {
+    list-style-type: upper-roman;
+  }
+
+  :where(& ol[type="i" s]) {
+    list-style-type: lower-roman;
+  }
+
+  :where(& ol[type="1"]) {
+    list-style-type: decimal;
+  }
 
   :where(& li) {
     margin-top: calc(8em / 16);
@@ -454,6 +491,7 @@ body {
     width: calc(20em / 16);
     height: calc(20em / 16);
     margin: 0;
+    color: inherit;
     accent-color: currentColor;
   }
 
@@ -479,6 +517,52 @@ body {
   :where(& :is(button, input:is([type="submit"], [type="reset"], [type="button"])):focus-visible) {
     outline: 2px solid currentColor;
     outline-offset: -4px;
+  }
+
+  :where([data-theme="craft"] & :is(button, input:is([type="submit"], [type="reset"], [type="button"])), &[data-theme="craft"] :is(button, input:is([type="submit"], [type="reset"], [type="button"]))) {
+    color: white;
+  }
+
+  :where([data-theme="craft"] & hr, &[data-theme="craft"] hr) {
+    border-top-width: 2px;
+    border-top-color: white;
+    border-radius: 9999px;
+  }
+
+  /* ::before は :where() の中に書けないため、外に出している。 */
+  :where([data-theme="craft"] & :is(h1, h2, h3, h4, h5, h6), &[data-theme="craft"] :is(h1, h2, h3, h4, h5, h6))::before {
+    content: "";
+    display: inline-block;
+    width: 0.7em;
+    height: 0.7em;
+    margin-inline-end: 0.4em;
+    border-radius: 50%;
+    background-color: white;
+  }
+
+  :where([data-theme="craft"] & input[type="checkbox"]:not(:checked, :indeterminate), &[data-theme="craft"] input[type="checkbox"]:not(:checked, :indeterminate)) {
+    appearance: none;
+    box-sizing: border-box;
+    border: 2px solid currentColor;
+    border-radius: calc(3em / 16);
+    background-color: transparent;
+  }
+
+  :where([data-theme="craft"] & input[type="radio"], &[data-theme="craft"] input[type="radio"]) {
+    appearance: none;
+    box-sizing: border-box;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    background-color: transparent;
+
+    /* ハイコントラストモードでは背景が消えて選んだ印が見えなくなるため、標準の部品に戻す。 */
+    @media (forced-colors: active) {
+      appearance: auto;
+    }
+  }
+
+  :where([data-theme="craft"] & input[type="radio"]:checked, &[data-theme="craft"] input[type="radio"]:checked) {
+    background-image: radial-gradient(currentColor 0 calc(4em / 16), transparent calc(4em / 16));
   }
 
   :where(& :is(hr, h1, h2, h3, h4, h5, h6) + *) {

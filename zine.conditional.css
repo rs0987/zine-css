@@ -4,14 +4,17 @@
   font-family: 'Noto Sans JP', sans-serif;
   font-size: 1rem;
   line-height: calc(28 / 16);
-  letter-spacing: 0.02em;
+  letter-spacing: var(--zine-letter-spacing);
   color: var(--zine-color-text);
   background-color: var(--zine-color-bg);
 
   :where(&) {
     color-scheme: light dark;
+    --zine-letter-spacing: 0.02em;
     --zine-color-text: light-dark(#222, #e3e4e8);
     --zine-color-bg: light-dark(#f7f8fa, #17181c);
+    --zine-color-mark-text: light-dark(black, #f5f0d8);
+    --zine-color-mark-bg: light-dark(yellow, #5c4a12);
   }
 
   :where(&[data-theme="light"], [data-theme="light"] &) {
@@ -20,6 +23,14 @@
 
   :where(&[data-theme="dark"], [data-theme="dark"] &) {
     color-scheme: dark;
+  }
+
+  :where(&[data-theme="craft"], [data-theme="craft"] &) {
+    color-scheme: light;
+    --zine-color-text: #1a2748;
+    --zine-color-bg: #d8b78e;
+    --zine-color-mark-text: var(--zine-color-text);
+    --zine-color-mark-bg: #d8b72b;
   }
 
   :where(& p) {
@@ -43,8 +54,8 @@
   }
 
   :where(& mark) {
-    color: light-dark(black, #f5f0d8);
-    background-color: light-dark(yellow, #5c4a12);
+    color: var(--zine-color-mark-text);
+    background-color: var(--zine-color-mark-bg);
   }
 
   :where(& small) {
@@ -79,7 +90,7 @@
     margin-top: calc(48em / 28);
     margin-bottom: calc(20em / 28);
     line-height: calc(40 / 28);
-    letter-spacing: 0.01em;
+    letter-spacing: calc(var(--zine-letter-spacing) - 0.01em);
   }
 
   :where(& h2) {
@@ -88,7 +99,7 @@
     margin-top: calc(48em / 24);
     margin-bottom: calc(20em / 24);
     line-height: calc(32 / 24);
-    letter-spacing: 0.02em;
+    letter-spacing: var(--zine-letter-spacing);
   }
 
   :where(& h3) {
@@ -97,7 +108,7 @@
     margin-top: calc(32em / 20);
     margin-bottom: calc(12em / 20);
     line-height: calc(32 / 20);
-    letter-spacing: 0.02em;
+    letter-spacing: var(--zine-letter-spacing);
   }
 
   :where(& :is(h4, h5, h6)) {
@@ -481,6 +492,10 @@
   :where(& :is(button, input:is([type="submit"], [type="reset"], [type="button"])):focus-visible) {
     outline: 2px solid currentColor;
     outline-offset: -4px;
+  }
+
+  :where([data-theme="craft"] & hr, &[data-theme="craft"] hr) {
+    border-top-color: white;
   }
 
   :where(& :is(hr, h1, h2, h3, h4, h5, h6) + *) {

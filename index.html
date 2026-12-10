@@ -27,11 +27,12 @@
   <pre><code>&lt;link rel="stylesheet" href="zine.conditional.css" /&gt;
 &lt;article class="zine zine-container"&gt;...&lt;/article&gt;</code></pre>
 
-  <h2>ダークモード</h2>
+  <h2>テーマ</h2>
   <p>OSやブラウザの設定に合わせて、自動でダークモードになります。どちらかに固定したい場合は、data-theme属性を付けます。html要素に付けるとページ全体に効きます。部分適用版では、.zineを付けた要素かその外側に付けます。</p>
   <pre><code>&lt;html lang="ja" data-theme="dark"&gt;</code></pre>
   <p>ブラウザのスクロールバーの色は、html要素のcolor-schemeで決まります。スクロールバーもダークモードに合わせたい場合は、headに次の1行を書いてください。</p>
   <pre><code>&lt;meta name="color-scheme" content="light dark" /&gt;</code></pre>
+  <p>data-theme="craft"を付けると、クラフト紙に黒いペンで書いたようなテーマになります。</p>
 
   <h2>Tailwindとの併用</h2>
   <p>Tailwindと一緒に使うことを想定しています。zine.conditional.cssのスタイルは詳細度を0にしているので、Tailwindのユーティリティクラスで上書きできます。Tailwind v4では、componentsレイヤーに入れて読み込んでください。レイヤーに入れないと、Tailwindのユーティリティクラスより強くなってしまいます。</p>
