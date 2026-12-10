@@ -49,6 +49,14 @@ body {
     --zine-color-mark-bg: #cfc2cb;
   }
 
+  :where(&[data-theme="viridian"], [data-theme="viridian"] &) {
+    color-scheme: light;
+    --zine-color-text: #0a5240;
+    --zine-color-bg: #f6c8a8;
+    --zine-color-mark-text: var(--zine-color-text);
+    --zine-color-mark-bg: #d3b495;
+  }
+
   :where(& p) {
     margin-top: calc(20em / 16);
     margin-bottom: calc(20em / 16);

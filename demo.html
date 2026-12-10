@@ -15,7 +15,7 @@
 
 <body>
   <h1>ZINE.css デモ</h1>
-  <p>テーマ：<a href="demo.html">自動</a>／<a href="?theme=light">ライトモード</a>／<a href="?theme=dark">ダークモード</a>／<a href="?theme=craft">クラフト</a>／<a href="?theme=cherry">チェリー</a>／<a href="?theme=cobalt">コバルト</a></p>
+  <p>テーマ：<a href="demo.html">自動</a>／<a href="?theme=light">ライトモード</a>／<a href="?theme=dark">ダークモード</a>／<a href="?theme=craft">クラフト</a>／<a href="?theme=cherry">チェリー</a>／<a href="?theme=cobalt">コバルト</a>／<a href="?theme=viridian">ビリジアン</a></p>
   <p>ZINE.cssで表示したデモページです。各要素の文章は、その要素に当てているCSSの解説にもなっています。</p>
   <p>
     以降、デジタル庁デザインシステムを参考にしているところは【デジ庁】、Tailwindのリセット用CSS（preflight）と同じ振る舞いにしているところは【preflight】と書きます。【preflight】の部分はTailwindと一緒に使う場合は必要ありませんが、リセット用CSSなしでもこのCSSだけで使えるように入れています。
@@ -43,6 +43,9 @@
   <p data-for-theme="cobalt">
     コバルト（data-theme="cobalt"）は、ピンクの紙に青いインクで印刷したようなテーマです。背景色は、落ち着いたピンクの#f3d9d6です。文字の色は、コバルトブルーの#0047abで、コントラスト比は約6.3:1です。
   </p>
+  <p data-for-theme="viridian">
+    ビリジアン（data-theme="viridian"）は、オレンジの紙に緑のインクで印刷したようなテーマです。背景色は、少し赤みのある落ち着いたオレンジの#f6c8a8です。文字の色は、青みのある深い緑の#0a5240で、コントラスト比は約6.0:1です。
+  </p>
   <p>p要素の上下には、20/16emのマージンを入れています。</p>
   <blockquote>
     <p>引用の場合、背景に現在の文字色を薄くした色を敷き、左側に線を引いています。引用の中の最初の要素は上のマージンを消しています。</p>
@@ -62,6 +65,7 @@
   <p data-for-theme="craft"><mark>markは、黄色いマーカーをクラフト紙に塗ったような、落ち着いた黄色の#d8b72bにしています。</mark>コントラスト比は約7.5:1です。</p>
   <p data-for-theme="cherry"><mark>markは、ピンクのマーカーで塗ったような#f9c6d3にしています。</mark>コントラスト比は約5.3:1です。</p>
   <p data-for-theme="cobalt"><mark>markは、青いインクを網点で刷ったような、ピンクの紙になじんだ色の#cfc2cbにしています。</mark>コントラスト比は約4.9:1です。</p>
+  <p data-for-theme="viridian"><mark>markは、緑のインクを網点で刷ったような、オレンジの紙になじんだ色の#d3b495にしています。</mark>コントラスト比は約4.7:1です。</p>
   <p>スクリーンリーダーの多くはmarkを読み上げで区別しないため、目立たせた理由が大事な場合は文章でも伝えます。</p>
   <p><small>smallは、注記や補足に使います。文字サイズを14/16emにしています【デジ庁】。</small>文字を小さくするための要素ではないので、本文を小さく見せたいだけの場合には使いません。</p>
   <p>
