@@ -7,8 +7,17 @@ body {
   background-color: var(--zine-color-bg);
 
   :where(&) {
-    --zine-color-text: #222;
-    --zine-color-bg: #f7f8fa;
+    color-scheme: light dark;
+    --zine-color-text: light-dark(#222, #e3e4e8);
+    --zine-color-bg: light-dark(#f7f8fa, #17181c);
+  }
+
+  :where(&[data-theme="light"], [data-theme="light"] &) {
+    color-scheme: light;
+  }
+
+  :where(&[data-theme="dark"], [data-theme="dark"] &) {
+    color-scheme: dark;
   }
 
   :where(& p) {
@@ -29,6 +38,11 @@ body {
 
   :where(& strong) {
     font-weight: 600;
+  }
+
+  :where(& mark) {
+    color: light-dark(black, #f5f0d8);
+    background-color: light-dark(yellow, #5c4a12);
   }
 
   :where(& small) {
